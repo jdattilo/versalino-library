@@ -1,42 +1,53 @@
 # Versalino
 
-The **Versalino BUS** is a pin architecture for Arduino-compatible hobby
-robotics, designed by [Joseph Dattilo](https://josephdattilo.com) at
-Virtuabotix LLC in 2012. This library is the software layer that makes the
-BUS usable from code.
+The software layer for the **Versalino BUS** — the pin architecture I designed
+for Arduino-compatible robotics back at Virtuabotix in 2012.
 
-## The idea
+## Why it exists
 
-Instead of treating an Arduino's pin map as one shared commons that every
-shield fights over, the Versalino cuts it into standardized **ports**. Each
-BUS carries the same even cross-section of the microcontroller — three
-digital pins, three PWM pins, three analog pins, plus ground, regulated
-power, and supply voltage. A peripheral that follows the standard needs
-exactly one port, not the whole board, so:
+I designed a line of Arduino-compatible boards called the Versalino, and the
+part I'm still proud of isn't the boards — it's the pin architecture. If you
+built on Arduino around then, expansion meant shields, and shields meant
+stacking: every shield claimed the whole header footprint whether it used three
+pins or thirteen, so two devices that each needed a handful of pins would happily
+fight over the same real estate. Your project grew upward into a wobbly tower,
+and every layer had to know what every other layer was doing.
 
-- devices can't interfere with each other — nothing outside your port is yours;
-- a design built for one BUS runs on any BUS (including future, more powerful boards);
-- with 90-degree headers, upgrades load side by side instead of stacking into a tower.
+My answer was to stop treating the pin map as one shared commons and cut it into
+standardized **ports** instead. Each Versalino BUS carries the same even
+cross-section of the microcontroller — three digital pins, three PWM pins, three
+analog pins, plus ground, regulated power, and supply voltage. A peripheral that
+follows the standard needs exactly one port, not the whole board. So devices
+couldn't step on each other (nothing outside your port belonged to you), a design
+built for one BUS ran on any BUS, and because the boards used 90-degree headers,
+upgrades loaded side by side instead of stacking into a tower.
+
+This library is the code side of that — the `VersalinoBUS` / `VersalinoPIN`
+types that let you address a port by name instead of memorizing which physical
+pin ended up where.
 
 ## Install
 
-**Arduino IDE:** copy this folder into your `libraries/` directory (or use
-*Sketch → Include Library → Add .ZIP Library*), then restart the IDE. Open
-the examples under *File → Examples → Versalino*.
-
-## Examples
+**Arduino IDE:** copy this folder into your `libraries/` directory (or *Sketch →
+Include Library → Add .ZIP Library…*), then restart the IDE. The examples show up
+under *File → Examples → Versalino*:
 
 - `VersalinoBlinkAll` — walk every pin on the BUS.
-- `VersalinoExplicitTemplate` / `VersalinoTemplateFunctions` — the template
-  patterns for writing BUS-portable peripheral code.
-
-## Full write-up
-
-The architecture, the boards, and the original guides:
-<https://josephdattilo.com/open-source/versalino/>
+- `VersalinoExplicitTemplate` / `VersalinoTemplateFunctions` — the patterns for
+  writing peripheral code that stays portable across BUS ports.
 
 ## License
 
-Apache License 2.0. Originally released under GPL v3; relicensed by
-Joseph Dattilo (sole author and copyright holder). Attribution to
-Joseph Dattilo required. See `LICENSE` and `NOTICE`.
+Apache-2.0. I wrote this library myself — no third-party code in it — so it's mine
+to license, and I'd rather it be genuinely reusable. Use it commercially, fork it,
+build products on it; keep the attribution and we're good. (It first shipped under
+GPL v3. As the sole author I've relicensed it to Apache-2.0, which supersedes the
+original — see [LICENSE](LICENSE) and [NOTICE](NOTICE). The board *hardware*
+designs are going out under CC BY 4.0 as I recover the files.)
+
+## The full write-up
+
+The architecture, the boards, and the original guides, restored with their
+original dates: <https://josephdattilo.com/open-source/versalino/>
+
+— Joseph Dattilo
